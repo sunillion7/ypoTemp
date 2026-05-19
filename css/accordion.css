@@ -1,0 +1,84 @@
+.textMain .accordion {
+    padding: 10px 0px;
+}
+
+.accordTitle {
+    padding: 0px;
+    margin: 2px 0px;
+    letter-spacing: 1px;
+    position: relative;
+    cursor: pointer;
+    transition: all 0.5s ease;
+    -webkit-transition: all 0.5s ease;
+    -moz-transition: all 0.5s ease;
+    -ms-transition: all 0.5s ease;
+    -o-transition: all 0.5s ease;
+}
+
+.accordTitle.showAccord {
+    transition: all 0.5s ease;
+    -webkit-transition: all 0.5s ease;
+    -moz-transition: all 0.5s ease;
+    -ms-transition: all 0.5s ease;
+    -o-transition: all 0.5s ease;
+}
+
+.accordTitle::after {
+    font-family: 'fontello';
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    -webkit-transform: translateY(-50%);
+    -moz-transform: translateY(-50%);
+    -ms-transform: translateY(-50%);
+    -o-transform: translateY(-50%);
+    transform: translateY(-50%);
+}
+
+.accordTitle::after {
+    content: '\e80b';
+}
+
+.accordTitle.showAccord::after {
+    content: '\e80c';
+}
+
+.accordTitle a {
+    display: inline-block;
+    vertical-align: top;
+}
+
+.accordTitle a:hover {
+    text-decoration: none;
+}
+
+.accordContent {
+    display: none;
+    padding: 10px;
+}
+
+/* ----- Accessibility -----*/
+.accessible_on .accordTitle,
+.accessible_on .textMain .accordTitle,
+.accessible_on .accordContent,
+.accessible_on .textMain .accordContent {
+	border: 0px;
+	margin: 0px;
+}
+
+.accessible_on .accordTitle,
+.accessible_on .textMain .accordTitle {
+	padding: 10px 0px 5px 0px;
+	border-top: 1px dashed var(--fontDark);
+}
+
+.accessible_on .accordTitle a,
+.accessible_on .textMain .accordTitle a {
+	padding: 0px;
+}
+
+.accessible_on .accordContent,
+.accessible_on .textMain .accordContent {
+	display: block;
+	padding: 0px 0px 10px 0px;
+}

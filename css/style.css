@@ -1,0 +1,270 @@
+/* ----- Theme CSS ----- */
+header,
+nav,
+section,
+footer {
+	width: 100%;
+	margin: 0px;
+	padding: 0px;
+	position: relative;
+}
+
+#Header,
+#Footer,
+#Credibility,
+#Main-Menu {
+	max-width: 1200px;
+	min-width: 300px;
+	margin: 0px auto;
+	padding: 0px;
+	position: relative;
+}
+
+/* Selection CSS */
+#Container ::selection {
+	background: var(--themeOneBg);
+	color: var(--fontLight);
+}
+
+/* Scroller CSS */
+#Scroller a {
+	background: var(--fontLight);
+	border: 2px solid var(--themeOneBg);
+	color: var(--themeThreeBg);
+	border-radius: 50%;
+	box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.2);
+}
+
+/* Scroller CSS */
+#gdpCookie,
+#gdp_popup .cc-cp-foot-byline {
+	font: 400 14px/20px var(--siteFont) !important;
+}
+
+/* ----- Header ----- */
+/* .stickyHeader {
+  position: sticky !important;
+  position: -webkit-sticky !important;
+  position: -moz-sticky !important;
+  position: -ms-sticky !important;
+  position: -o-sticky !important;
+} */
+#Header {
+	min-height: 100px;
+}
+
+.logo {
+	padding: 10px;
+	width: 300px;
+}
+
+.logo a {
+	display: block;
+}
+
+.appoint {
+	vertical-align: middle;
+}
+
+.appoint ul {
+	display: flex;
+	flex-direction: row;
+	flex-wrap: wrap;
+	justify-content: right;
+}
+
+.appoint li {
+	text-transform: uppercase;
+	font: 700 16px/20px var(--headingFont);
+}
+
+.appoint li a {
+	display: block;
+	padding: 5px 10px;
+}
+
+.appoint li a::before {
+	content: '';
+	display: inline-block;
+	vertical-align: text-top;
+	width: 20px;
+	height: 20px;
+	margin-right: 10px;
+}
+
+.bookAppoint a::before {
+	background: url(/images/book-appoint-img.png) no-repeat center center;
+}
+
+.callAppoint a::before {
+	background: url(/images/call-appoint-img.png) no-repeat center center;
+}
+
+/* ----- Credibility ----- */
+#Credibility {
+	padding: 20px 0px 20px 0px;
+	text-align: center;
+}
+
+#Credibility li {
+	display: inline-block;
+	vertical-align: middle;
+	padding: 5px 0px;
+}
+
+#Credibility li a {
+	width: 98%;
+	display: block;
+	margin: 0px auto;
+}
+
+/* ----- Footer ----- */
+footer {
+	background: var(--themeOneBg);
+}
+
+#Footer {
+	padding: 40px 0px;
+	text-align: center;
+}
+
+.socLogo {
+	padding: 10px 0px;
+}
+
+.socLogo ul {
+	display: flex;
+	flex-direction: row;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 5px;
+}
+
+.socLogo li {
+	width: 40px;
+	height: 40px;
+	font: 400 16px/40px var(--siteFont);
+}
+
+.socLogo li a {
+	width: 100%;
+	height: 100%;
+	display: block;
+	border-radius: 10px;
+	color: var(--fontDark);
+}
+
+.socLogo li a:hover {
+	color: var(--themeTwoBg);
+}
+
+.socLogo li a::before {
+	font-size: 30px;
+}
+.socLogo li.twitter a::before {
+	content: '';
+	background: url(/images/twitter-l-logo.png) no-repeat center center;
+	display: block;
+	height: 100%;
+	background-size:auto;
+}
+.socLogo li span {
+	display: none;
+}
+
+.footLinks {
+	text-align: center;
+	border-top: 1px solid rgba(255, 255, 255, 0.2);
+	border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+	padding: 10px 0px;
+}
+
+.footLinks ul {
+	display: flex;
+	justify-content: center;
+	flex-wrap: wrap;
+	flex-direction: row;
+	gap: 10px;
+}
+
+.footLinks li {
+	font: 400 16px/20px var(--siteFont);
+	position: relative;
+}
+
+.footLinks li:not(:last-child)::after {
+	content: '';
+	width: 1px;
+	height: 10px;
+	background: rgba(0, 0, 0, 0.2);
+	position: absolute;
+	z-index: 0;
+	right: -5px;
+	top: 50%;
+	transform: translateY(-50%);
+}
+
+.footLinks a {
+	display: block;
+	padding: 10px;
+	color: var(--fontLight);
+}
+
+.footLinks a:hover {
+	color: var(--fontDark);
+}
+
+.footLinks span {
+	display: inline-block;
+	vertical-align: middle;
+}
+
+.copyright {
+	padding: 20px 0px;
+}
+
+.copyright h2 {
+	font: 400 16px/20px var(--siteFont);
+}
+
+.ypoLogo {
+	padding: 10px 0px;
+}
+
+.ypoLogo a {
+	display: inline-block;
+}
+
+@media screen and (max-width: 640px) {
+	header {
+		position: relative;
+	}
+
+	.footLinks a {
+		padding: 5px 10px;
+	}
+
+	#gdpCookie,
+	#gdp_popup .cc-cp-foot-byline {
+		font: 400 12px/20px var(--siteFont) !important;
+	}
+
+	.cookie-main {
+		padding: 5px !important;
+		line-height: unset !important;
+		margin: 0px !important;
+	}
+
+	.cookie-main p {
+		padding: 0px 0px 5px 0px !important;
+		margin: 0px !important;
+	}
+
+	.cookie-main li.cookie-button a {
+		margin: 0px !important;
+	}
+
+	.cookie-main li.cookie-content {
+		margin: 0px !important;
+	}
+}

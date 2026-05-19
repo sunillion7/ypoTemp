@@ -1,0 +1,121 @@
+/* Responsive Tabs */
+.textMain .resp-tab-content,
+.textMain h2.resp-tab-active,
+.textMain .resp-tabs-list,
+.textMain .resp-accordion,
+.resp-tab-content,
+.resp-tab-active,
+.resp-tabs-list,
+.resp-accordion {
+	border: 0px !important;
+}
+.resp-tabs-list,
+.textMain .resp-tabs-list {
+	display: block;
+	margin: 0px;
+	padding: 0px;
+	text-align: center;
+	font-size: 0px;
+}
+.resp-tabs-list li,
+.textMain .resp-tabs-list li {
+	margin: 0px;
+	padding: 5px;
+	display: inline-block;
+	vertical-align: top;
+	position: relative;
+}
+.textMain .resp-tabs-list li {
+	background: none;
+}
+.resp-tabs-list li a,
+h2.resp-accordion a,
+.textMain .resp-tabs-list li a,
+.textMain h2.resp-accordion a {
+	text-decoration: none;
+	display: block;
+	color: inherit;
+}
+.resp-tabs-list li a,
+.textMain .resp-tabs-list li a {
+	padding: 10px 20px;
+}
+h2.resp-accordion a,
+.textMain h2.resp-accordion a {
+	padding: 10px 30px 10px 10px;
+}
+.resp-tabs-container,
+.textMain .resp-tabs-container {
+	margin: 0px;
+	padding: 20px 0px;
+}
+.resp-tab-content,
+.textMain .resp-tab-content {
+	display: none;
+	padding: 10px;
+	border: 0px !important;
+}
+.resp-tabs-container .resp-tab-content-active,
+.resp-tabs-container .resp-accordion-active,
+.textMain .resp-tabs-container .resp-tab-content-active,
+.textMain .resp-tabs-container .resp-accordion-active {
+	display: block;
+	border-bottom: 0;
+}
+h2.resp-accordion,
+.textMain h2.resp-accordion {
+	display: none;
+	margin: 2px 0px;
+	padding: 0px;
+	padding: 0px !important;
+	position: relative;
+}
+.resp-tabs-list li.resp-tab-active:before,
+.textMain .resp-tabs-list li.resp-tab-active:before {
+	position: absolute;
+	content: "";
+	width: 0px;
+	height: 0px;
+	left: 50%;
+	transform: translateX(-50%);
+}
+.resp-arrow,
+.textMain .resp-arrow {
+	width: 0px;
+	height: 0px;
+	position: absolute;
+	left: calc(100% - 20px);
+	top: 50%;
+	transform: translateY(-50%);
+	border-left: 6px solid transparent;
+	border-right: 6px solid transparent;
+	border-top: 10px solid #fff;
+    -webkit-transition: all 0.5s ease;
+    -moz-transition: all 0.5s ease;
+    -ms-transition: all 0.5s ease;
+    -o-transition: all 0.5s ease;
+    transition: all 0.5s ease;
+    margin: 0px !important;
+}
+h2.resp-tab-active span.resp-arrow,
+.textMain h2.resp-tab-active span.resp-arrow {
+	border: none;
+	border-left: 6px solid transparent;
+	border-right: 6px solid transparent;
+	border-bottom: 10px solid #fff;
+    -webkit-transition: all 0.5s ease;
+    -moz-transition: all 0.5s ease;
+    -ms-transition: all 0.5s ease;
+    -o-transition: all 0.5s ease;
+    transition: all 0.5s ease;
+}
+@media screen and (max-width: 800px) {
+	.textMain .resp-tabs-list,
+	.resp-tabs-list {
+		display: none;
+	}
+	.textMain h2.resp-accordion,
+	h2.resp-accordion {
+		display: block;
+	}
+}

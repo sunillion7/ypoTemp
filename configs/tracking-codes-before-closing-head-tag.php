@@ -1,0 +1,1 @@
+<!-- <script>window.addEventListener('scroll',function loadAnalyticsOnce() {var s=document.createElement('script');s.src='/js/analytics.js';s.defer=true;document.head.appendChild(s);window.removeEventListener('scroll',loadAnalyticsOnce);});</script> -->

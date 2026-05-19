@@ -1,0 +1,193 @@
+.serText {
+	text-align: center;
+}
+
+.serMain {
+	margin: 0px;
+	padding: 20px 0px;
+}
+
+.textMain .serMain>ul {
+	margin: 0px;
+	padding: 0px;
+}
+
+.textMain .serList {
+	margin: 0px;
+	padding: 40px 0px;
+	position: relative;
+	min-height: 500px;
+}
+
+.serMain .serList:not(:last-child) {
+	margin-bottom: 30px;
+}
+
+.serKnee {
+	text-align: right;
+}
+
+.serDiv {
+	background: var(--fontLight);
+	padding: 40px 60px 40px 60px;
+	border-radius: 0px 60px 0px 60px;
+	position: relative;
+	display: inline-block;
+	vertical-align: top;
+	text-align: left;
+	max-width: 600px;
+	min-height: 300px;
+	-webkit-box-shadow: 0px 0px 20px 5px rgba(51, 51, 51, 0.2);
+	-moz-box-shadow: 0px 0px 20px 5px rgba(51, 51, 51, 0.2);
+	-ms-box-shadow: 0px 0px 20px 5px rgba(51, 51, 51, 0.2);
+	-o-box-shadow: 0px 0px 20px 5px rgba(51, 51, 51, 0.2);
+	box-shadow: 0px 0px 20px 5px rgba(51, 51, 51, 0.2);
+}
+
+.serDiv a:hover {
+	text-decoration: none;
+}
+
+.serHead {
+	font: 600 46px/50px var(--headingFont);
+	margin: 0px;
+	padding: 0px;
+	position: relative;
+}
+
+.serHead span {
+	color: var(--themeOneBg);
+	padding-bottom: 10px;
+}
+
+.textMain .serDiv ul {
+	margin: 0px;
+	padding: 20px 0px;
+	font-size: 0px;
+	display: flex;
+	flex-direction: row;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: 0px;
+}
+
+.textMain .serDiv li {
+	margin: 0px;
+	padding: 0px;
+	font: 400 16px/20px var(--siteFont);
+	list-style: none;
+	display: inline-block;
+	vertical-align: top;
+	width: 50%;
+	min-width: 200px;
+}
+
+.serDiv li a {
+	padding: 10px 5px 10px 25px;
+	color: var(--fontDark);
+	display: block;
+	position: relative;
+}
+
+.serDiv li a::before {
+	content: '';
+	width: 7px;
+	height: 7px;
+	background: var(--fontDark);
+	border-radius: 100%;
+	position: absolute;
+	z-index: 1;
+	left: 5px;
+	top: 17px;
+}
+
+.serMore {
+	font: 400 16px/20px var(--siteFont);
+	padding-top: 40px;
+}
+
+.serMore a {
+	display: inline-block;
+	vertical-align: top;
+	padding: 10px 20px;
+	background: var(--themeOneBg);
+	color: var(--fontLight);
+	border-radius: 40px;
+}
+
+.serMore a:hover {
+	background: var(--themeTwoBg);
+	color: var(--fontLight);
+}
+
+@media screen and (max-width: 640px) {
+	.textMain .serDiv li {
+		width: 100%;
+	}
+
+	.serMore {
+		padding-top: 0px;
+	}
+
+	.serHead {
+		font: 600 40px/50px var(--headingFont);
+	}
+
+	.textMain .serList {
+		min-height: unset;
+		padding: 20px 0px;
+		margin: 0px;
+		background: none;
+	}
+
+	.serDiv {
+		padding: 40px;
+		border-radius: 30px;
+	}
+}
+
+@media screen and (max-width: 480px) {
+	.serDiv {
+		padding: 30px;
+	}
+}
+@media screen and (max-width: 490px) {
+	.serDiv {
+		padding: 20px 20px 55px 20px;
+		width: 100%;
+		min-height: inherit;
+	}
+	.serImg {
+		display: none;
+	}
+	.textMain .serDiv li {
+		min-width: inherit;
+		width: 100%;
+		display: block;
+	}
+}
+/*----- Accessibility -----*/
+.accessible_on .textMain [class*="List"] {
+	border-bottom: 1px solid var(--fontDark);
+	min-height: unset !important;
+	margin: 0px;
+}
+
+.accessible_on .textMain [class$="Div"] {
+	width: auto;
+	padding: 20px;
+	max-width: unset;
+	box-shadow: none;
+	min-height: unset;
+}
+.accessible_on .textMain [class$="Div"] ul {
+	padding: 0px;
+	margin: 0px;
+}
+.accessible_on .textMain [class$="Div"] li {
+	padding: 5px;
+}
+
+.accessible_on .textMain [class$="Div"] li a {
+	border: 1px solid var(--fontDark);
+}

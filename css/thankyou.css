@@ -1,0 +1,41 @@
+.thankImg {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    font: 400 60px/100px var(--siteFont);
+    background: #060;
+    color: var(--fontLight);
+    margin: 0px auto;
+    text-align: center;
+}
+.thankImg::before {
+    font-family: 'fontello';
+    line-height: 100px;
+    content: '\e813';
+}
+.textMain .thankYou {
+    font: 400 16px/30px var(--siteFont);
+    text-align: center;
+    padding: 50px 0px;
+}
+.textMain .thankYou h2 {
+    font: 400 60px/100px var(--siteFont);
+}
+.textMain .thankYou h2 span {
+    font: 400 60px/100px var(--siteFont);
+    display: inline-block;
+    color: #060;
+}
+/* ----- accessbility CSS ----- */
+.dfw-whiteMode .thankImg {
+    background: #00e;
+}
+.dfw-whiteMode .thankImg::before, .dfw-greyMode .thankImg::before {
+    color: var(--fontLight);
+}
+.dfw-blackMode .thankImg {
+    background: #fc0;
+}
+.dfw-blackMode .thankImg::before {
+    color: var(--fontDark);
+}

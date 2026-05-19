@@ -1,0 +1,77 @@
+.textMain .drMobile {
+	display: none;
+}
+.textMain .accordTitle {
+	background: var(--themeOneBg);
+	color: var(--fontLight);
+	font: 400 20px/30px var(--siteFont);
+	border: 1px solid var(--themeOneBg);
+}
+.textMain .accordTitle.showAccord {
+	background: var(--themeTwoBg);
+	border: 1px solid var(--themeTwoBg);
+}
+.textMain .accordTitle a {
+	color: var(--fontLight);
+	padding: 10px 50px 10px 20px;
+}
+.accordContent {
+	border: 2px solid #ccc;
+}
+.drImg {
+	float: right;
+	margin: 0px 0px 15px 15px;
+	text-align: center;
+}
+.textMain .drImg ul {
+	margin: 0px;
+	padding: 10px 0px 0px 0px;
+}
+.textMain .drImg li {
+	margin: 0px;
+	padding: 0px;
+	display: inline-block;
+	vertical-align: top;
+	background: none;
+}
+.textMain .drImg li a {
+	display: block;
+	padding: 10px 30px;
+	border-radius: 20px 0px 20px 0px;
+	color: var(--fontLight);
+}
+.textMain .drImg li a:hover {
+	text-decoration: none;
+}
+.textMain .drImg li span {
+	margin-right: 10px;
+	width: 20px;
+	height: 20px;
+	display: inline-block;
+	vertical-align: middle;
+}
+@media screen and (max-width: 840px) {
+	.drImg {
+		float: none;
+		display: block;
+		margin: 0px auto;
+	}
+	.drDesk {
+		display: block;
+	}
+	.drMobile {
+		display: none;
+	}
+}
+@media screen and (max-width: 640px) {
+	.textMain .drImg li a {
+		padding: 10px 20px;
+	}
+}
+@media screen and (max-width: 490px) {
+	.textMain .drImg li {
+		margin: 3px 0px;
+		display: block;
+		width: 100%;
+	}
+}

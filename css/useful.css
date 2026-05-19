@@ -1,0 +1,74 @@
+.textMain .credMain {
+    margin: 15px 0px;
+    padding: 0px;
+}
+.textMain .credMain ul {
+    margin: 0px;
+    padding: 0px;
+    font-size: 0px;
+    text-align: center;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 5px;
+}
+.textMain .credMain li {
+    margin: 0px;
+    padding: 0px;
+    width: 49%;
+    min-width: 290px;
+    font: 400 16px/20px Verdana, Arial, Helvetica, sans-serif;
+    background: none;
+    border: 2px solid var(--themeOneBg);
+}
+.textMain .credMain li span {
+    display: block;
+    padding: 15px 0px;
+    background: #ccc;
+    margin: 0px 0px 15px 0px;
+}
+.textMain .credMain li img {
+    margin: 10px 0px;
+}
+.textMain .credMain li a {
+    display: block;
+    padding: 5px;
+    text-decoration: none;
+}
+.textMain .ypo-showcase {
+    position: absolute;
+    z-index: 1;
+    left: 0px;
+    bottom: 0px;
+    background: url(/images/hr-b.gif) repeat-x left top;
+    padding: 20px;
+    width: 100%;
+}
+.textMain {
+    padding-bottom: 100px;
+}
+@media screen and (max-width: 640px) {
+    .textMain .credMain li {
+        width: 100%;
+        flex: 1 auto;
+    }
+}
+/* ----- Accessibility CSS ----- */
+.accessible_on .credMain li {
+    background: none !important;
+}
+.accessible_on .credMain li a {
+	padding: 5px 10px;
+}
+.accessible_on .textMain .credMain li span {
+	border: 1px solid var(--fontDark);
+}
+.accessible_on .textMain {
+    padding-bottom: 20px;
+}
+.textMain .ypo-showcase {
+    position: relative;
+    bottom: auto;
+    padding: 10px;
+}

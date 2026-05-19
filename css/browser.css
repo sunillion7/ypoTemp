@@ -1,0 +1,47 @@
+.textMain.noSupport a {
+    color: #0099cc;
+}
+
+.textMain.noSupport a:hover {
+    text-decoration: underline;
+}
+
+.textMain .browsers {
+    padding: 10px;
+}
+
+.textMain .browsers ul {
+    margin: 0px;
+    padding: 0px;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.textMain .browsers li {
+    max-width: 290px;
+    min-width: 150px;
+    padding: 10px;
+    background: none;
+    font: 400 18px/30px var(--siteFont);
+    text-align: center;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+}
+
+.textMain .browsers li a {
+    display: block;
+}
+
+.browsers li span {
+    display: block;
+    padding-top: 10px;
+}
+
+/* ----- Accessibility CSS ----- */
+.accessible_on .textMain .browsers li {
+    background: none;
+}

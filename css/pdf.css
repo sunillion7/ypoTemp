@@ -1,0 +1,119 @@
+.pdf-icon, .doc-icon, .xls-icon, .ppt-icon {
+    padding: 5px 5px 5px 30px;
+    position: relative;
+}
+
+.pdf-icon::before, .doc-icon::before, .xls-icon::before, .ppt-icon::before {
+    font-family: 'fontello';
+    font-size: 20px;
+    position: absolute;
+    z-index: 1;
+    left: 5px;
+    top: 0px;
+}
+.pdf-icon::before {
+    content: '\f1c1';
+    color: rgba(190,0,0,1);;
+}
+.doc-icon::before {
+    content: '\f1c2';
+    color: blue;
+}
+.xls-icon::before {
+    content: '\f1c3';
+    color: green;
+}
+.ppt-icon::before {
+    content: '\f1c4';
+    color: orange;
+}
+.adobe {
+    background: url(/images/adobe.png) no-repeat 10px 10px #f8f8f8;
+    border: 1px solid #d7d7d7;
+    max-width: 450px;
+    position: absolute;
+    font: 400 11px/14px Verdana, Arial, Helvetica, sans-serif;
+    padding: 5px 10px 10px 50px;
+    z-index: 99;
+    margin: 30px 0px 10px 0px;
+    z-index: 1;
+    left: 0px;
+    bottom: 10px;
+}
+
+.adobe span {
+    font-weight: 600;
+    display: block;
+}
+
+.textMain .adobeMore {
+    background: rgba(190,0,0,1);
+    display: inline-block;
+    vertical-align: top;
+    text-transform: uppercase;
+    font: 600 12px/14px Verdana, Arial, Helvetica, sans-serif;
+}
+
+.textMain .adobeMore a {
+    padding: 10px 20px;
+    display: block;
+    text-decoration: none;
+    color: var(--fontLight);
+}
+
+.textMain .adobeMore a:hover {
+    color: var(--fontLight);
+}
+
+.adobeRec {
+    background: rgba(190,0,0,1);
+    color: var(--fontLight);
+    position: absolute;
+    top: -26px;
+    padding: 5px 15px 5px 25px;
+    left: -10px;
+}
+
+.adobeRec::before {
+    content: '';
+    z-index: 2;
+    position: absolute;
+    bottom: -20px;
+    left: 0px;
+    border-top: 10px solid rgba(190,0,0,1);
+    border-left: 10px solid transparent;
+    border-bottom: 10px solid transparent;
+}
+
+.textMain {
+    padding-bottom: 150px;
+}
+
+@media screen and (max-width: 640px) {
+    .adobe {
+        position: relative;
+        bottom: auto;
+    }
+
+    .textMain {
+        padding-bottom: 20px;
+    }
+}
+
+/*----- Accessibility -----*/
+.accessible_on .adobeRec {
+    border: 1px solid var(--fontDark);
+    padding: 5px;
+    left: 0px;
+}
+
+.accessible_on .adobe {
+    background: none;
+    padding: 10px;
+    position: relative;
+    bottom: auto;
+}
+
+.accessible_on .textMain {
+    padding-bottom: 20px;
+}

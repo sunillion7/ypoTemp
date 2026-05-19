@@ -1,0 +1,57 @@
+/* responsive Tabs CSS */
+.textMain .resp-tabs-list li {
+    font: 600 16px/30px var(--siteFont);
+}
+.textMain .resp-tabs-list li a {
+    border: 2px solid var(--themeTwoBg);
+    border-radius: 5px;
+}
+
+.textMain .resp-tabs-list li.resp-tab-active a {
+    padding: 10px 200px;
+    -webkit-box-shadow: 0px 0px 10px 1px rgba(51, 51, 51, 0.2);
+    -moz-box-shadow: 0px 0px 10px 1px rgba(51, 51, 51, 0.2);
+    -ms-box-shadow: 0px 0px 10px 1px rgba(51, 51, 51, 0.2);
+    -o-box-shadow: 0px 0px 10px 1px rgba(51, 51, 51, 0.2);
+    box-shadow: 0px 0px 10px 1px rgba(51, 51, 51, 0.2);
+    border: 2px solid var(--themeOneBg);
+    background: rgba(0,136,72,0.1)
+}
+
+.textMain .resp-tabs-list li.resp-tab-active:before {
+    border-top: 10px solid var(--themeOneBg);
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+    bottom: -5px;
+}
+/* responsive Accordion CSS */
+.textMain h2.resp-accordion {
+    font: 600 20px/30px var(--headingFont) !important;
+    background: var(--themeTwoBg);
+    color: var(--fontLight);
+}
+.textMain h2.resp-accordion.resp-tab-active a {
+    background: var(--themeOneBg);
+}
+
+.textMain h2.resp-accordion .resp-arrow {
+    border-top: 12px solid var(--fontLight);
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+}
+
+.textMain h2.resp-accordion.resp-tab-active .resp-arrow {
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-bottom: 12px solid var(--fontLight);
+}
+@media screen and (max-width: 900px) {
+.textMain .resp-tabs-list li.resp-tab-active a {
+    padding: 10px 140px;
+}
+}
+@media screen and (max-width: 800px) {
+.textMain .resp-tabs-list li.resp-tab-active a {
+    padding: 10px 130px;
+}
+}

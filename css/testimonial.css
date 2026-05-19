@@ -1,0 +1,173 @@
+/* easy Responsive CSS */
+.textMain .resp-tabs-list li {
+    font: 600 16px/30px var(--siteFont);
+    color: var(--fontLight);
+    text-transform: uppercase;
+}
+.textMain h2.resp-accordion {
+    font: 700 16px/30px var(--headingFont);
+    color: var(--fontLight);
+}
+.textMain .revMain .resp-tab-content, .textMain .revMain h2.resp-tab-active, .revMain .resp-tab-content, .revMain h2.resp-tab-active {
+    border: 0px !important;
+}
+.textMain .resp-tabs-list li a,
+.textMain h2.resp-accordion a {
+    background: var(--themeOneBg);
+}
+.textMain .resp-tabs-list li a {
+    border-radius: 5px;
+}
+.textMain .resp-tabs-container h2.resp-tab-active a,
+.textMain .resp-tabs-list li.resp-tab-active a {
+    background: var(--themeTwoBg);
+}
+.textMain .resp-tabs-list li.resp-tab-active:before {
+    border-top: 10px solid var(--themeTwoBg);
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+    bottom: -5px;
+}
+/* Testimonial CSS */
+.textMain .write-review {
+    font: 400 16px/20px Verdana, Arial, Helvetica, sans-serif;
+    float: right;
+    position: relative;
+    border: 2px solid #ccc;
+}
+.textMain .write-review a {
+    display: block;
+    padding: 5px 15px;
+    text-decoration: none;
+}
+.textMain .write-review a::before {
+    margin-right: 15px;
+}
+.textMain .reviewList>ul>li {
+    background: none;
+    position: relative;
+    text-align: left;
+    margin: 30px 1%;
+    padding: 15px;
+    -webkit-box-shadow: inset 0 0 5px 1px rgba(51, 51, 51, 0.2);
+    -moz-box-shadow: inset 0 0 5px 1px rgba(51, 51, 51, 0.2);
+    -ms-box-shadow: inset 0 0 5px 1px rgba(51, 51, 51, 0.2);
+    -o-box-shadow: inset 0 0 5px 1px rgba(51, 51, 51, 0.2);
+    box-shadow: inset 0 0 5px 1px rgba(51, 51, 51, 0.2);
+}
+.textMain .reviewList>ul>li::before {
+    border-top: 3px solid #ccc;
+    border-left: 3px solid #ccc;
+    top: -10px;
+    left: -10px;
+}
+.textMain .reviewList>ul>li::before,
+.textMain .reviewList>ul>li::after {
+    position: absolute;
+    content: '';
+    width: 35px;
+    height: 35px;
+}
+.textMain .reviewList>ul>li::after {
+    border-right: 3px solid #ccc;
+    border-bottom: 3px solid #ccc;
+    right: -10px;
+    bottom: -10px;
+}
+.revName {
+    font-style: italic;
+    text-align: right;
+}
+.textMain .galleries ul {
+    margin: 0px;
+    padding: 0px;
+}
+.textMain .galleries li {
+    margin: 3px;
+    padding: 0px;
+    display: inline-block;
+    vertical-align: top;
+}
+.textMain .galleries li img {
+    border: 2px solid var(--fontDark);
+    padding: 2px;
+}
+.stars {
+    margin: 5px;
+    text-align: center;
+    display: inline-block;
+    vertical-align: top;
+}
+.rating-display {
+    color: #9f9fa2;
+    font: 400 16px/26px 'Open Sans', sans-serif;
+    text-align: center;
+    display: none;
+    margin: 0px auto;
+}
+svg .star1 {
+    fill: #fff !important;
+    stroke: #fff !important;
+}
+svg .star1_stroke {
+    fill: #fff !important;
+    stroke: #fff !important;
+}
+svg .star4 {
+    fill: none !important;
+    stroke: none !important;
+}
+svg .star4_stroke {
+    stroke: #fff !important;
+}
+.dfw-whitemode svg .star1 {
+    fill: #00e !important;
+    stroke: #00e !important;
+}
+.dfw-whitemode svg .star1_stroke {
+    fill: #00e !important;
+    stroke: #00e !important;
+}
+.dfw-whitemode svg .star4_stroke {
+    stroke: #00e !important;
+}
+.dfw-blackmode svg .star1 {
+    fill: #fc0 !important;
+    stroke: #fc0 !important;
+}
+.dfw-blackmode svg .star1_stroke {
+    fill: #fc0 !important;
+    stroke: #fc0 !important;
+}
+.dfw-blackmode svg .star4_stroke {
+    stroke: #fc0 !important;
+}
+.dfw-greymode svg .star1 {
+    fill: #000 !important;
+    stroke: #000 !important;
+}
+.dfw-greymode svg .star1_stroke {
+    fill: #000 !important;
+    stroke: #000 !important;
+}
+.dfw-greymode svg .star4_stroke {
+    stroke: #000 !important;
+}
+
+/*----- Accessibility -----*/
+.dfw-blackMode .textMain .reviewList>ul>li {
+	-webkit-box-shadow: inset 0 0 5px 1px rgba(255, 255, 255, 0.7);
+	-moz-box-shadow: inset 0 0 5px 1px rgba(255, 255, 255, 0.7);
+	-ms-box-shadow: inset 0 0 5px 1px rgba(255, 255, 255, 0.7);
+	-o-box-shadow: inset 0 0 5px 1px rgba(255, 255, 255, 0.7);
+	box-shadow: inset 0 0 5px 1px rgba(255, 255, 255, 0.7);
+}
+.accessible_on .reviewList {
+	border: 1px solid var(--fontDark);
+}
+.accessible_on .textMain .reviewList li {
+	padding: 10px 20px;
+}
+.accessible_on .textMain .resp-tabs-list li a {
+	border-bottom: 1px solid var(--fontDark);
+}
