@@ -239,7 +239,13 @@
 .Wrapper.mobileMenu {
     position: absolute;
     width: 100%;
-    display: none;
+    visibility: hidden;
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path 0.3s ease-out, visibility 0.3s ease-out;
+}
+.Wrapper.mobileMenu.is-expanded {
+    visibility: visible;
+    clip-path: inset(0 0 0 0);
 }
 .Wrapper.slideMenu {
     position: fixed;

@@ -126,21 +126,20 @@ DEFINE('CSS_PATH', $currentDirectory . "css/");
 /* Jquery Library File Path */
 DEFINE('JQUERY_LIBRARY_FILE', JS_PATH . "jquery-3.7.1.min.js");
 
+/* Include Critical CSS File Names (Inlined for Performance) */
+$criticalCssFiles = array("critical.css");
+
 /* Include CSS File Names */
 $css_files = array("fonts.css", "common.css", "menu.css", "style.css");
 
 /* Include common js files which require in head tag for all pages except Jquery Library file */
 $headJsFiles = array(
-	SCRIPTS_PATH . "ie-validate.js", // Default files, don't do delete or update
-	SCRIPTS_PATH . "ypo-functions.js", // Default files, don't do delete or update
 	//JS_PATH."filename.js", // Example to include Js file in head tag in all pages
 );
 
 /* Include common js files which require for all pages except Jquery Library file */
 $commonJsFiles = array(
+	SCRIPTS_PATH . "ypo-functions.js", // Moved from head to ensure it loads after deferred jQuery
 	//JS_PATH."jsfilename.js", // Example to include Js file in all pages
 	SCRIPTS_PATH . "common-functions.js", // Default files, don't do delete or update
-	SCRIPTS_PATH . "jquery-lazy-min.js", // Default files, don't do delete or update
-	SCRIPTS_PATH . "jquery-lazy-plugins-min.js", // Default files, don't do delete or update
-	SCRIPTS_PATH . "html5.js", // Default files, don't do delete or update
 );

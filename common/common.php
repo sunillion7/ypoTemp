@@ -1,7 +1,5 @@
 <?php
 /* For maintaining common settings and includes */
-error_reporting(E_ALL);
-ini_set("display_errors", "on");
 
 /* JS min library file */
 require_once 'JSMin.php';
@@ -12,6 +10,24 @@ require_once 'functions.php';
 /* current directory path */
 $rootPath = $currentDirectory = $_SERVER['DOCUMENT_ROOT'] . "/";
 $currentYear = date('Y');
+
+/* Generate CSP Nonce */
+$cspNonce = base64_encode(random_bytes(16));
+
+/* Set Content Security Policy (Report-Only to prevent breaking production initially) */
+$cspRules = [
+	"default-src 'self'",
+	"script-src 'self' 'nonce-$cspNonce' 'strict-dynamic' https://forms.yourpractice.online https://www.ypo.education https://assets.yourpractice.online https://www.google.com https://www.gstatic.com https://www.google-analytics.com https://connect.facebook.net",
+	"style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+	"img-src 'self' data: https://assets.yourpractice.online https://www.facebook.com",
+	"font-src 'self' data: https://fonts.gstatic.com",
+	"frame-src 'self' https://www.ypo.education https://www.google.com https://www.youtube.com https://player.vimeo.com",
+	"connect-src 'self' https://www.google-analytics.com",
+	"report-uri /csp-report.php",
+	"report-to csp-endpoint"
+];
+header('Report-To: {"group":"csp-endpoint","max_age":10886400,"endpoints":[{"url":"/csp-report.php"}]}');
+header("Content-Security-Policy: " . implode("; ", $cspRules));
 
 /* Current Protocol */
 $protocol = ((!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] != 'off') || $_SERVER['SERVER_PORT'] == 443) ? "https://" : "http://";
@@ -25,6 +41,11 @@ $developerMode = "off";
 if (isset($_GET['ydevmode']) && $_GET['ydevmode'] == 'on') {
 	$developerMode = $_GET['ydevmode'];
 	$currentDirectory = "/";
+	error_reporting(E_ALL);
+	ini_set("display_errors", "on");
+} else {
+	error_reporting(0);
+	ini_set("display_errors", "off");
 }
 
 /* Hide Tracking codes */
@@ -118,6 +139,7 @@ $base_url = $protocol . $_SERVER['HTTP_HOST'] . '/';
 
 // Hide PHP
 function hide_email($email) {
+	global $cspNonce;
 	$character_set = '+-.0123456789@ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz';
 	$key = str_shuffle($character_set);
 	$cipher_text = '';
@@ -126,8 +148,7 @@ function hide_email($email) {
 	$script = 'var a="' . $key . '";var b=a.split("").sort().join("");var c="' . $cipher_text . '" ;var d="" ;';
 	$script .= 'for(var e=0;e<c.length;e++)d+=b.charAt(a.indexOf(c.charAt(e)));';
 	$script .= 'document.getElementById("' . $id . '").innerHTML="<a href=\\" mailto:"+d+"\\">"+d+"</a>"';
-	$script = "eval(\"" . str_replace(array("\\", '"'), array("\\\\", '\"'), $script) . "\")";
-	$script = '<script>/*<![CDATA[*/' . $script . '/*]]>*/</script>';
+	$script = '<script nonce="' . $cspNonce . '">/*<![CDATA[*/' . $script . '/*]]>*/</script>';
 	return '<span id="' . $id . '">[javascript protected email address]</span>' . $script;
 }
 

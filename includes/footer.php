@@ -15,11 +15,11 @@
         </div>
         <div class="socLogo">
             <ul>
-                <li class="facebook"><a href="<?php echo $facebookLink; ?>" target="_blank" rel="nofollow" aria-label="Follow <?php echo $siteName; ?> on Facebook" data-icon="&#xf09a;"><span>Facebook</span></a></li>
-                <li class="twitter"><a href="<?php echo $twitterLink; ?>" target="_blank" rel="nofollow" aria-label="Follow <?php echo $siteName; ?> on Twitter" data-icon="&#xf099;"><span>Twitter</span></a></li>
-                <li class="linkedin"><a href="<?php echo $linkedinLink; ?>" target="_blank" rel="nofollow" aria-label="Follow <?php echo $siteName; ?> on LinkedIn" data-icon="&#xf0e1;"><span>LinkedIn</span></a></li>
-                <li class="instagram"><a href="<?php echo $instagramLink; ?>" target="_blank" rel="nofollow" aria-label="Follow <?php echo $siteName; ?> on Instagram" data-icon="&#xf16d;"><span>Instagram</span></a></li>
-                <li class="youtube"><a href="<?php echo $youtubeLink; ?>" target="_blank" rel="nofollow" aria-label="Subscribe <?php echo $siteName; ?> on YouTube" data-icon="&#xf16a;"><span>YouTube</span></a></li>
+                <li class="facebook"><a href="<?php echo $facebookLink; ?>" target="_blank" rel="nofollow noopener noreferrer" aria-label="Follow <?php echo $siteName; ?> on Facebook" data-icon="&#xf09a;"><span>Facebook</span></a></li>
+                <li class="twitter"><a href="<?php echo $twitterLink; ?>" target="_blank" rel="nofollow noopener noreferrer" aria-label="Follow <?php echo $siteName; ?> on Twitter" data-icon="&#xf099;"><span>Twitter</span></a></li>
+                <li class="linkedin"><a href="<?php echo $linkedinLink; ?>" target="_blank" rel="nofollow noopener noreferrer" aria-label="Follow <?php echo $siteName; ?> on LinkedIn" data-icon="&#xf0e1;"><span>LinkedIn</span></a></li>
+                <li class="instagram"><a href="<?php echo $instagramLink; ?>" target="_blank" rel="nofollow noopener noreferrer" aria-label="Follow <?php echo $siteName; ?> on Instagram" data-icon="&#xf16d;"><span>Instagram</span></a></li>
+                <li class="youtube"><a href="<?php echo $youtubeLink; ?>" target="_blank" rel="nofollow noopener noreferrer" aria-label="Subscribe <?php echo $siteName; ?> on YouTube" data-icon="&#xf16a;"><span>YouTube</span></a></li>
             </ul>
         </div>
         <div class="copyright">

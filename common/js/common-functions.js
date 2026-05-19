@@ -1,15 +1,31 @@
 jQuery(function ($) {
-    if ($.fn.lazy) {
-        $(".lazy").lazy();
-    }
+    const lazyElements = document.querySelectorAll(".lazy");
     const lazyBackgrounds = document.querySelectorAll(".lazyBackground");
     const lazyVideos = document.querySelectorAll("video.lazyVideo");
 
     if (!("IntersectionObserver" in window)) {
+        if ($.fn.lazy) {
+            $(".lazy").lazy();
+        } else {
+            loadElements(lazyElements);
+        }
         loadBackgrounds(lazyBackgrounds);
         loadVideos(lazyVideos);
         return;
     }
+
+    /* ---------- Standard Elements (Images, Iframes) ---------- */
+    const lazyObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            const el = entry.target;
+            if (el.dataset.src) el.src = el.dataset.src;
+            if (el.dataset.srcset) el.srcset = el.dataset.srcset;
+            el.classList.remove("lazy");
+            observer.unobserve(el);
+        });
+    }, { rootMargin: "300px 0px", threshold: 0 });
+
     /* ---------- BackgroundImages ---------- */
     const lazyBackgroundObserver = new IntersectionObserver((entries, observer) => {
         entries.forEach(entry => {
@@ -56,9 +72,18 @@ jQuery(function ($) {
         });
     }, { rootMargin: "200px 0px", threshold: 0.25 });
 
+    lazyElements.forEach(el => lazyObserver.observe(el));
     lazyBackgrounds.forEach(el => lazyBackgroundObserver.observe(el));
     lazyVideos.forEach(el => lazyVideoObserver.observe(el));
+
     /* ---------- Helpers ---------- */
+    function loadElements(elements) {
+        elements.forEach(el => {
+            if (el.dataset.src) el.src = el.dataset.src;
+            if (el.dataset.srcset) el.srcset = el.dataset.srcset;
+            el.classList.remove("lazy");
+        });
+    }
     function loadBackgrounds(elements) {
         elements.forEach(el => {
             const bg = el.dataset.bg;

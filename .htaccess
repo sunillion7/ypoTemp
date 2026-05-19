@@ -19,8 +19,18 @@ RewriteRule ^/?(.*)\.php$ /$1/ [L,R=301]
 ErrorDocument 404 /404.php
 
 # ------------------------------------------------------------------------------
-# 3. COMPRESSION (Modern Deflate)
+# 3. COMPRESSION (Modern Deflate & Brotli)
 # ------------------------------------------------------------------------------
+<IfModule mod_brotli.c>
+	AddOutputFilterByType BROTLI_COMPRESS text/plain text/html text/xml text/css text/javascript text/x-component text/text
+	AddOutputFilterByType BROTLI_COMPRESS application/javascript application/x-javascript
+	AddOutputFilterByType BROTLI_COMPRESS application/xml application/xhtml+xml application/rss+xml application/atom+xml
+	AddOutputFilterByType BROTLI_COMPRESS application/json application/ld+json application/manifest+json
+	AddOutputFilterByType BROTLI_COMPRESS application/x-font-opentype application/x-font-otf application/x-font-truetype application/x-font-ttf application/x-font
+	AddOutputFilterByType BROTLI_COMPRESS font/eot font/opentype font/otf font/ttf
+	AddOutputFilterByType BROTLI_COMPRESS image/svg+xml image/x-icon
+</IfModule>
+
 <IfModule mod_deflate.c>
 	AddOutputFilterByType DEFLATE text/plain text/html text/xml text/css text/javascript text/x-component text/text
 	AddOutputFilterByType DEFLATE application/javascript application/x-javascript
@@ -60,11 +70,11 @@ ErrorDocument 404 /404.php
 	ExpiresByType application/rss+xml					"access plus 1 month"
 	ExpiresByType application/x-shockwave-flash			"access plus 1 month"
 
-    # CSS & JS - slightly shorter than 1 year unless you have strong cache-busting
-    ExpiresByType text/css                          	"access plus 6 months"
-    ExpiresByType text/javascript                   	"access plus 6 months"
-    ExpiresByType application/javascript            	"access plus 6 months"
-    ExpiresByType application/x-javascript          	"access plus 6 months"
+    # CSS & JS (1 year since MD5 cache-busting is implemented)
+    ExpiresByType text/css                          	"access plus 1 year"
+    ExpiresByType text/javascript                   	"access plus 1 year"
+    ExpiresByType application/javascript            	"access plus 1 year"
+    ExpiresByType application/x-javascript          	"access plus 1 year"
 
     # Static Assets (1 Year)
     ExpiresByType image/jpg                             "access plus 1 year"
@@ -94,6 +104,9 @@ ErrorDocument 404 /404.php
 	ExpiresByType application/x-font-woff				"access plus 1 year"
 </IfModule>
 
+# Disable ETags (relies on Cache-Control/Expires instead)
+FileETag None
+
 # ------------------------------------------------------------------------------
 # 5. HTTP RESPONSE HEADERS (Speed & Security)
 # ------------------------------------------------------------------------------
@@ -119,24 +132,23 @@ ErrorDocument 404 /404.php
         Header set Expires "Wed, 11 Jan 1984 05:00:00 GMT"
     </FilesMatch>
 
+    # Unset ETag Header
+    Header unset ETag
+
     # Standard Security Headers
-    Header set X-XSS-Protection "1; mode=block"
+    Header set X-XSS-Protection "0"
     Header always append X-Frame-Options SAMEORIGIN
     Header set X-Content-Type-Options nosniff
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
 	Header set X-Endurance-Cache-Level "2"
     Header append Vary User-Agent
 </IfModule>
 
 # ------------------------------------------------------------------------------
-# 6. Enable compression via .htaccess (Speed & Security)
+# 6. BLOCK ACCESS TO HIDDEN FILES & DIRECTORIES
 # ------------------------------------------------------------------------------
-<IfModule mod_gzip.c>
-	mod_gzip_on Yes
-	mod_gzip_dechunk Yes
-	mod_gzip_item_include file \.(html?|txt|css|js|php|pl)$
-	mod_gzip_item_include handler ^cgi-script$
-	mod_gzip_item_include mime ^text/.*
-	mod_gzip_item_include mime ^application/x-javascript.*
-	mod_gzip_item_exclude mime ^image/.*
-	mod_gzip_item_exclude rspheader ^Content-Encoding:.*gzip.*
+<IfModule mod_rewrite.c>
+    RewriteCond %{REQUEST_URI} !^/\.well-known/
+    RewriteRule "(^|/)\." - [F]
 </IfModule>
