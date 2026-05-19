@@ -65,7 +65,7 @@ DEFINE('SAFARI_BROWSER_ICON', ASSETS_URL . '1937/safari.png');
 
 
 /* Common Setting file */
-include $rootPath . 'configs/settings.php';
+require_once $rootPath . 'configs/settings.php';
 
 /* Images path constant */
 $localhostIps = array('127.0.0.1', '::1');

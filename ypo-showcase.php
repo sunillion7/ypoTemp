@@ -1,6 +1,6 @@
 <?php
 // Common file include
-include 'common/common.php';
+require_once 'common/common.php';
 // Make true if the page has CMS form
 $pageHasCMSForm = 'false';
 // Please include page related js files here
@@ -14,7 +14,7 @@ $metaInfo = $pageHeading . " | " . $pageTitle; ?>
 <html lang="<?php echo $siteLanguage; ?>">
 
 <head>
-    <?php include 'includes/head-tag-meta.php'; ?>
+    <?php require_once 'includes/head-tag-meta.php'; ?>
     <title><?php echo $metaInfo; ?></title>
     <meta name="description" content="<?php echo $pageDescription; ?>">
     <meta name="keywords" content="<?php echo $pageKeywords; ?>">
@@ -22,15 +22,15 @@ $metaInfo = $pageHeading . " | " . $pageTitle; ?>
     <meta property="og:description" content="<?php echo $pageDescription; ?>">
     <meta property="og:image" content="<?php echo OG_IMAGE; ?>">
     <link rel="canonical" href="<?php echo $canonical_url; ?>">
-    <?php include 'includes/head-tag-main.php'; ?>
+    <?php require_once 'includes/head-tag-main.php'; ?>
 </head>
 
 <body>
     <?php if ($accessibility) {
-        include 'includes/accessibility.php';
+        require_once 'includes/accessibility.php';
     } ?>
     <main id="Container">
-        <?php include 'includes/header.php'; ?>
+        <?php require_once 'includes/header.php'; ?>
         <div id="Banner-Container" role="presentation">
             <div id="Banner">
                 <h1><?php echo $pageHeading; ?></h1>
@@ -86,7 +86,7 @@ $metaInfo = $pageHeading . " | " . $pageTitle; ?>
                                     $type = $showcase[$s]['type'];
                                     if ($s % 2 == 0) { ?>
                                         <div class="ypoMain ypo-l">
-                                            <div class="ypoImg"><a href="<?php echo $link; ?>" target="_blank"><img src="<?php echo $image; ?>" loading="lazy" alt="<?php echo $title; ?>" width="200" height="185" fetchpriority="low"></a></div>
+                                            <div class="ypoImg"><a href="<?php echo $link; ?>" target="_blank"><img src="<?php echo $image; ?>" loading="lazy" alt="<?php echo $title; ?>" width="200" height="185" decoding="async"></a></div>
                                             <div class="ypoDiv">
                                                 <h4><a href="<?php echo $link; ?>" target="_blank" class="sho-header"><?php echo $title; ?></a></h4>
                                                 <p><?php echo $description; ?></p>
@@ -95,7 +95,7 @@ $metaInfo = $pageHeading . " | " . $pageTitle; ?>
                                         </div>
                                     <?php } else { ?>
                                         <div class="ypoMain ypo-r">
-                                            <div class="ypoImg"><a href="<?php echo $link; ?>" target="_blank"><img src="<?php echo $image; ?>" loading="lazy" alt="<?php echo $title; ?>" width="200" height="185" fetchpriority="low"></a></div>
+                                            <div class="ypoImg"><a href="<?php echo $link; ?>" target="_blank"><img src="<?php echo $image; ?>" loading="lazy" alt="<?php echo $title; ?>" width="200" height="185" decoding="async"></a></div>
                                             <div class="ypoDiv">
                                                 <h4><a href="<?php echo $link; ?>" target="_blank" class="sho-header"><?php echo $title; ?></a></h4>
                                                 <p><?php echo $description; ?></p>
@@ -110,9 +110,9 @@ $metaInfo = $pageHeading . " | " . $pageTitle; ?>
                 </div>
             </div>
         </div>
-        <?php include 'includes/footer.php'; ?>
+        <?php require_once 'includes/footer.php'; ?>
     </main>
-    <?php include 'common/scripts-compress.php' ?>
+    <?php require_once 'common/scripts-compress.php' ?>
 </body>
 
 </html>

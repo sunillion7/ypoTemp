@@ -5,7 +5,7 @@ function compressJs($array_name, $is_dev_mode) {
 	$buffer = "";
 	if ($is_dev_mode == 'on') {
 		foreach ($jsFiles as $file) {
-			$buffer .= "<script src='$file'></script>";
+			$buffer .= "<script src='$file' defer></script>";
 		}
 	} else {
 		foreach ($jsFiles as $file) {

@@ -13,7 +13,7 @@
 		--siteFont: <?php echo $siteFont ?>;
 	}
 </style>
-<?php include 'common/css.php'; ?>
+<?php require_once 'common/css.php'; ?>
 <?php if ($developerMode == 'on') {
 	echo "<script src='".JQUERY_LIBRARY_FILE."'></script>";
 } else {
@@ -69,7 +69,7 @@ $jsConfig = trim(preg_replace('/\s\s+/',' ', $jsConfig)); ?>
 <script><?php echo $jsConfig; ?></script>
 <?php echo compressJs('headJsFiles', $developerMode); ?>
 <!-- Use this file to add any custom code needs to be add in head tag -->
-<?php include 'configs/head-tag-common.php'; ?>
+<?php require_once 'configs/head-tag-common.php'; ?>
 <link rel="dns-prefetch" href="https://assets.yourpractice.online" crossorigin>
 <link rel="dns-prefetch" href="https://ckm.yourpractice.online" crossorigin>
 <link rel="dns-prefetch" href="https://www.google-analytics.com" crossorigin>
@@ -86,7 +86,7 @@ $jsConfig = trim(preg_replace('/\s\s+/',' ', $jsConfig)); ?>
 </script>
 <!-- Keep this below code at bottom -->
 <?php if ($hideTrackingCodes == "off") {
-	include 'configs/tracking-codes-before-closing-head-tag.php';
+	require_once 'configs/tracking-codes-before-closing-head-tag.php';
 } else if ($hideTrackingCodes != "off") {
 	echo '<meta name="robots" content="noindex, nofollow">';
 } ?>

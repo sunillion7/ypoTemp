@@ -25,6 +25,6 @@
         <div class="copyright">
             <h2>&copy; <?php echo $copyRightText; ?></h2>
         </div>
-        <div class="ypoLogo"><a href="https://www.yourpracticeonline.net/" target="_blank"><img src="<?php echo IMG_PATH; ?>your-practice-online-logo.png" alt="Your Practice Online Logo" width="" height="" loading="lazy" decoding="async" fetchpriority="high"></a></div>
+        <div class="ypoLogo"><a href="https://www.yourpracticeonline.net/" target="_blank"><img src="<?php echo IMG_PATH; ?>your-practice-online-logo.png" alt="Your Practice Online Logo" width="" height="" loading="lazy" decoding="async"></a></div>
     </div>
 </footer>

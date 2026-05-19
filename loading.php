@@ -1,4 +1,4 @@
-<?php include 'common/common.php'; ?>
+<?php require_once 'common/common.php'; ?>
 <!DOCTYPE html>
 <html lang="<?php echo $siteLanguage; ?>">
     <head>

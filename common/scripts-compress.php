@@ -13,5 +13,5 @@ if(isset($pageHasCMSForm) && $pageHasCMSForm == 'true'){
 echo compressJs('commonJsFiles', $developerMode);
 /* Tracking Code at bottom of the Page */
 if ($hideTrackingCodes == "off") {
-	include 'configs/tracking-codes-before-closing-body-tag.php';
+	require_once 'configs/tracking-codes-before-closing-body-tag.php';
 } ?>
